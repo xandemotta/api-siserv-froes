@@ -1,0 +1,19 @@
+// states
+export const ACCOUNT_INFO = 'siserv@ACCOUNT_INFO'
+export const ACCESS_TOKEN = 'siserv@ACCESS_TOKEN'
+export const REFRESH_TOKEN = 'siserv@REFRESH_TOKEN'
+
+export const USERNAME = 'siserv@USERNAME'
+export const PASSWORD = 'siserv@PASSWORD'
+
+export const IMAGES = 'IMAGES'
+export const ROUTES = 'ROUTES'
+export const SEPARATIONS_SERIALS = 'SEPARATIONS_SERIALS'
+export const PACKING_VOLUMES = 'PACKING_VOLUMES'
+
+export const MAINTENANCES_PLATE_OPTIONS = 'MAINTENANCES_PLATE_OPTIONS'
+export const MAINTENANCES_TO_SEND = 'MAINTENANCES_TO_SEND'
+
+export const RECEIPT_DOC_NUMBER_OPTION = 'RECEIPT_DOC_NUMBER_OPTION'
+
+export const LOCATION_LOGS = 'LOCATION_LOGS'

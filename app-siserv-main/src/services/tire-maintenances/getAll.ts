@@ -1,0 +1,27 @@
+import { httpClient } from '@/lib/axios/http-client'
+import { getItem } from '@/lib/mmkv/storage'
+import { IAccountInfoResponse } from '@/types/entities/auth'
+import { ITireMaintenance } from '@/types/entities/tires'
+import { ACCOUNT_INFO } from '@/utils/constants/storage-keys'
+import { isValidCPF } from '@/utils/helpers/is-valid-cpf'
+
+type TireMaintenancesResponse = ITireMaintenance[]
+
+export async function getAll() {
+    const accountInfo = getItem<IAccountInfoResponse | null>(ACCOUNT_INFO)
+
+    const cpf_valid = isValidCPF(accountInfo?.user.cpf)
+
+    if (!cpf_valid) {
+        return []
+    }
+
+    const { data } = await httpClient.post<TireMaintenancesResponse>(
+        '/frota/listarManutPneu',
+        {
+            cpfmot: accountInfo?.user?.cpf,
+        }
+    )
+
+    return data
+}

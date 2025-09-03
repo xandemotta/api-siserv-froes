@@ -1,0 +1,109 @@
+import { Feather, MaterialCommunityIcons } from '@expo/vector-icons'
+import {
+    ActivityIndicator,
+    Dimensions,
+    Image,
+    TouchableOpacity,
+    View,
+} from 'react-native'
+
+import { useMaintenanceImagesController } from '@/controllers/maintenances/use-maintenance-images-controller'
+import { colors } from '@/styles/colors'
+import clsx from 'clsx'
+import { ImageModal } from './image-modal'
+
+export const ImageItem = ({ item, numColumns, isLoading }: any) => {
+    const { deleteImage, isImageModalVisible, setIsImageModalVisible } =
+        useMaintenanceImagesController()
+
+    const screenWidth = Dimensions.get('window').width
+    const tileSize = screenWidth / numColumns
+
+    return (
+        <TouchableOpacity
+            onPress={() => {
+                setIsImageModalVisible(!isImageModalVisible)
+            }}
+            style={{
+                flex: 1 / numColumns,
+            }}
+        >
+            <View className="m-2 rounded-md bg-zinc-300 dark:bg-zinc-700">
+                {item.nosolicmanut ? (
+                    <></>
+                ) : (
+                    <TouchableOpacity
+                        onPress={() => deleteImage(item?.id)}
+                        disabled={item.loading || isLoading}
+                        className={clsx(
+                            'absolute top-0 right-0 z-50 p-3 bg-red-600 rounded-full dark:bg-red-700',
+                            { 'opacity-40': item.loading || isLoading }
+                        )}
+                    >
+                        <Feather name="trash" size={15} color="white" />
+                    </TouchableOpacity>
+                )}
+
+                <Image
+                    style={{
+                        aspectRatio: 1,
+                        borderRadius: 10,
+                        margin: 2,
+                        resizeMode: 'contain',
+                    }}
+                    source={{
+                        uri: item.uri
+                            ? item.uri
+                            : item.imagem
+                              ? item.imagem
+                              : '',
+                    }}
+                />
+
+                {item.loading || isLoading ? (
+                    <View className="absolute bottom-0 right-0 z-10 p-2 bg-blue-600 rounded-full dark:bg-blue-700">
+                        <ActivityIndicator size="small" />
+                    </View>
+                ) : item.scanned ? (
+                    <View className="absolute bottom-0 right-0 z-10 p-2 bg-green-600 rounded-full dark:bg-green-700">
+                        <MaterialCommunityIcons
+                            name="search-web"
+                            size={15}
+                            color={colors.white}
+                        />
+                    </View>
+                ) : item.sent ? (
+                    <View className="absolute bottom-0 right-0 z-10 p-2 bg-green-600 rounded-full dark:bg-green-700">
+                        <MaterialCommunityIcons
+                            name="check"
+                            size={15}
+                            color={colors.white}
+                        />
+                    </View>
+                ) : item.uploaded ? (
+                    <View className="absolute bottom-0 right-0 z-10 p-2 bg-green-600 rounded-full dark:bg-green-700">
+                        <MaterialCommunityIcons
+                            name="check"
+                            size={15}
+                            color={colors.white}
+                        />
+                    </View>
+                ) : item.error ? (
+                    <View className="absolute bottom-0 right-0 z-10 p-2 bg-yellow-600 rounded-full">
+                        <MaterialCommunityIcons
+                            name="alert-circle"
+                            size={15}
+                            color={colors.white}
+                        />
+                    </View>
+                ) : null}
+            </View>
+
+            <ImageModal
+                isImageModalVisible={isImageModalVisible}
+                handleIsImageModalVisible={setIsImageModalVisible}
+                imageUrl={item.uri ? item.uri : item.imagem ? item.imagem : ''}
+            />
+        </TouchableOpacity>
+    )
+}

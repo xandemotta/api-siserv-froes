@@ -1,0 +1,881 @@
+# @hostname = http://mmsoftwares.ddns.net
+# @hostname = https://api-siserv-auth-f1qf.onrender.com
+@hostname = http://192.168.150.42
+@port = 34000
+# @port = 19000
+# @port = 
+@host = {{hostname}}:{{port}}
+@contentType = application/json
+@createdAt = {{$datetime iso8601}}
+@authToken = {{login.response.body.accessToken}}
+@refreshToken = {{login.response.body.refreshToken}}
+
+###
+
+# @name login
+POST {{host}}/sign-in
+Content-type: {{contentType}}
+
+{
+    "username": "00594387973",
+    "password": "cunha123@"
+}
+
+###
+
+POST {{host}}/cadastros/emails/listar
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+    "nocli": 4009
+}
+
+###
+
+POST https://api-siserv-auth-f1qf.onrender.com/refresh-token
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+  "refreshToken": "clusnife000016pm4frbyv9as"
+}
+
+###
+
+GET {{host}}/account-info
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+###
+### -------------------- PRODUTOS --------------------
+###
+
+GET https://api-siserv-auth-f1qf.onrender.com/produtos/lista
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+###
+### -------------------- ENDERECOS --------------------
+###
+
+### Ruas Enderecos
+POST {{host}}/enderecos/ruas
+Content-type: {{contentType}}
+
+{
+  "noarm": "1"
+}
+
+### Ruas Enderecos
+POST {{host}}/enderecos/lista
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+  "noarm": 1
+}
+
+### Lista Armazem Enderecos
+GET {{host}}/enderecos/listaArmazens
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+### Blocos Enderecos
+POST {{host}}/enderecos/blocos
+Content-type: {{contentType}}
+
+{
+  "noarm": "1",
+  "linha": "1"
+}
+
+### Niveis Enderecos
+POST {{host}}/enderecos/niveis
+Content-type: {{contentType}}
+
+{
+  "noarm": 1,
+  "linha": "1",
+  "bloco": "A"
+}
+
+### Aptos Enderecos
+POST {{host}}/enderecos/aptos
+Content-type: {{contentType}}
+
+{
+  "noarm": 1,
+  "linha": "1",
+  "bloco": "A",
+  "nivel": "A"
+}
+
+###
+### -------------------- PALLETS --------------------
+###
+
+### Contador Pallets
+GET {{host}}/pallets/contador
+Content-type: {{contentType}}
+
+### Listar Pallets
+GET {{host}}/pallets/lista
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+### Listar Pallets Tarefas
+GET {{host}}/pallets/listaTarefas?noseparador=3
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+### Listar Pallets Produtos
+GET {{host}}/pallets/listaProdutos?nopallet=923
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+### Consulta Pallet
+POST {{host}}/pallets/consulta
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+  "nopallet": 837
+}
+
+### Enderecar Pallet
+POST {{host}}/pallets/enderecar
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+  "nopallet": 922, 
+  "noarm": 1, 
+  "linha": "1", 
+  "bloco": "1", 
+  "nivel": "0", 
+  "apto": "0", 
+  "container": "",
+  "lote": "LOTE TESTE", 
+  "skupallet": "", 
+  "datavalidade": "2024-10-10 00:00:00", 
+  "status": "E"
+}
+
+### Iniciar Transf Pallet
+POST {{host}}/pallets/iniciarTransferencia
+Content-type: {{contentType}}
+
+{
+  "nopallet": "117"
+}
+
+
+###
+### -------------------- TAREFAS --------------------
+###
+
+### Contador Tarefas
+GET {{host}}/tarefas/contador
+Content-type: {{contentType}}
+
+### Listar Tarefas
+GET {{host}}/tarefas/listar
+Content-Type: {{contentType}}
+
+### Checklist Tarefa
+POST {{host}}/tarefas/checklistTarefa
+Content-type: {{contentType}}
+
+{
+  "noosmov": "1"
+}
+
+
+###
+### -------------------- ROMANEIOS --------------------
+###
+
+### Contador Romaneios
+GET {{host}}/romaneios/contador
+Content-type: {{contentType}}
+
+### Listar Romaneios
+POST https://api-siserv-auth-f1qf.onrender.com/romaneios/lista
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+  "noseparador": null
+}
+
+### Tarefa Romaneios
+POST {{host}}/romaneios/tarefa
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+  "noosmovtransp": 150
+}
+
+### Atualizar Romaneios
+POST {{host}}/romaneios/atualizar
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+  "noosmovtransp": 153,
+  "status": 1,
+  "appwms": "F"
+}
+
+### Volumes Romaneios
+POST {{host}}/romaneios/volumes/listar
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+  "noosmovtransp": 150
+}
+
+
+###
+### -------------------- SEPARACOES --------------------
+###
+
+### Contador Separacoes
+GET {{host}}/separacoes/contador
+Content-type: {{contentType}}
+
+### Listar Separacoes
+GET {{host}}/separacoes/lista
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+### Consulta Separacao
+POST https://api-siserv-auth-f1qf.onrender.com/separacoes/consulta
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+  "nosepara": 46
+}
+
+
+
+### Itens Separacao
+POST {{host}}/separacoes/separarItensSeparacao
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+ {
+  "itemnoosmov": 1, 
+  "nosepara": 68, 
+  "qtdeseparado": 4
+}
+
+### Concluir Separacao
+POST {{host}}/separacoes/concluirSeparacao
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+  "nosepara": 7
+}
+
+### Reverter Separacao Itens
+POST https://api-siserv-auth-f1qf.onrender.com/separacoes/serial/reverterItens
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+  "nosepara": 7,
+  "itens": [
+    {
+      "nopro": 789,
+      "noserial": "0000565651",
+      "nosepara": 7,
+      "utilizado": "F"
+    },
+    {
+      "nopro": 789,
+      "noserial": "0000565652",
+      "nosepara": 7,
+      "utilizado": "F"
+    },
+    {
+      "nopro": 789,
+      "noserial": "0000565653",
+      "nosepara": 7,
+      "utilizado": "F"
+    },
+    {
+      "nopro": 789,
+      "noserial": "0000565654",
+      "nosepara": 7,
+      "utilizado": "F"
+    },
+    {
+      "nopro": 789,
+      "noserial": "0000565655",
+      "nosepara": 7,
+      "utilizado": "F"
+    },
+    {
+      "nopro": 789,
+      "noserial": "0000565656",
+      "nosepara": 7,
+      "utilizado": "F"
+    },
+    {
+      "nopro": 789,
+      "noserial": "0000565657",
+      "nosepara": 7,
+      "utilizado": "F"
+    },
+    {
+      "nopro": 789,
+      "noserial": "0000565658",
+      "nosepara": 7,
+      "utilizado": "F"
+    },
+    {
+      "nopro": 789,
+      "noserial": "0000565659",
+      "nosepara": 7,
+      "utilizado": "F"
+    },
+    {
+      "nopro": 789,
+      "noserial": "0000565660",
+      "nosepara": 7,
+      "utilizado": "F"
+    }
+  ]
+}
+
+
+###
+### -------------------- CHECKLIST --------------------
+###
+
+GET {{host}}/checklist/listaTarefas?noseparador=1
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+### Listar Imagens
+POST {{host}}/checklist/listaImagem
+Content-type: {{contentType}}
+
+{
+  "noosmov": "1"
+}
+
+### Inserir Imagem
+POST {{host}}/checklist/inserirImagem
+Content-type: {{contentType}}
+
+{
+  "noosmov": "1",
+  "nochecklistwms": "1",
+  "link": "1"
+}
+
+### Deletar Imagem
+POST {{host}}/checklist/deletarImagem
+Content-type: {{contentType}}
+
+{
+
+}
+
+
+###
+### -------------------- CONTAINER DEPOT --------------------
+###
+
+### Listar Container
+GET {{host}}/depot/listarContainer
+Content-type: {{contentType}}
+
+### Contador Container
+GET {{host}}/depot/contador
+Content-type: {{contentType}}
+
+### Enderecar Container
+POST {{host}}/depot/enderecar
+Content-type: {{contentType}}
+
+{
+  "end_rua": 1,
+  "end_bloco": 1,
+  "end_nivel": 1,
+  "nocontainer": 23
+}
+
+###
+### -------------------- FROTA --------------------
+###
+
+### LISTAR PNEUS CALIBRAGEM
+POST {{host}}/frota/listarPneus
+Content-type: {{contentType}}
+
+{
+  "placa": "MJS1G92"
+}
+
+### INSERIR PNEUS SULCO/CALIBRAGEM
+POST {{host}}/frota/inserirManutPneu
+Content-type: {{contentType}}
+
+{
+  "nopneu": 1,
+  "calibragem": 1,
+  "placa": "MJS1G92",
+  "km": 1,
+  "usuario": "ADMIN",
+  "valor": 1,
+  "valor2": 1,
+  "valor3": 1,
+  "valor4": 1
+}
+
+### INSERIR SOLICITAÇÃO MANUTENÇÃO
+POST {{host}}/frota/inserirSolicManut
+Content-type: {{contentType}}
+
+{
+  "placa": "MCM4152",
+  "descricao": "TESTE",
+  "nomot": 2575
+}
+
+### LISTAR SOLICITAÇÃO MANUTENÇÃO
+POST {{host}}/frota/listarSolicManut
+Content-type: {{contentType}}
+
+{
+  "nomot": 2575,
+  "nosolicmanut": 8
+}
+### Opcional mandar nosolicmanut pra consulta
+
+### LISTAR SOLICITAÇÃO MANUTENÇÃO IMAGENS
+POST {{host}}/frota/listarSolicManutImagens
+Content-type: {{contentType}}
+
+{
+  "nosolicmanut": 8
+}
+
+###
+### -------------------- VIAGENS--------------------
+###
+
+### Inserir Viagem
+POST {{host}}/viagem/inserir
+Content-type: {{contentType}}
+
+{
+  "NOVIAGEM": 17,
+  "ITEMETAPA": 1,
+  "ITEM": 1,
+  "TIPO": 1,
+  "DATA": "2023-01-01",
+  "KM": 1,
+  "LONGITUDE": 1,
+  "LATITUDE": 1
+}
+
+### Listar Itens Etapa Resp
+POST {{host}}/viagem/listarItensEtapaResp
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+  "noviagem": 6 
+}
+
+### Listar Itens Etapa
+POST {{host}}/viagem/listarItensEtapa
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+  "noviagem": 6
+}
+
+### Listar Viagens
+POST {{host}}/viagem/listarViagens
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+{
+  "cpf_motorista": "085.975.639-40"
+}
+
+### Listar Veiculos
+POST {{host}}/viagem/listarVeic
+Content-type: {{contentType}}
+
+{
+  "tipo_veic": "Tracao"
+}
+
+### Atualizar Viagem
+POST {{host}}/viagem/atualizar
+Content-type: {{contentType}}
+
+{
+  "noviagem": 15,
+  "situacao": 0,
+  "motivo": "teste"
+}
+
+# when 0 then 'Pendente'
+# when 1 then 'Aceito'
+# when 2 then 'Em Viagem'
+# when 3 then 'Concluido'
+# when 4 then 'Recusado'
+# when 5 then 'Cancelado'
+# when 6 then 'Em Analise'
+
+### Calcular Distancia
+POST {{host}}/viagem/calculaDistancia
+Content-type: {{contentType}}
+
+{
+  "emp_long": -26.881988522493934,
+  "emp_lat": -48.66244436306387,
+  "latitude": -26.903123930853702,
+  "longitude": -48.66056644498308
+}
+
+
+###
+### -------------------- TORRE CONTROLE --------------------
+###
+
+### Acompanhamento de Operacoes
+GET {{host}}/torre/acompOperacoes
+Content-type: {{contentType}}
+
+### Calendario
+GET {{host}}/torre/calendario
+Content-type: {{contentType}}
+
+### Disponibildade de Veiculo
+GET {{host}}/torre/dispVeiculo
+Content-type: {{contentType}}
+
+### Frota Disp Agenda
+GET {{host}}/torre/frotaDispAgend
+Content-type: {{contentType}}
+
+### Frota Disp Disp
+GET {{host}}/torre/frotaDispDisp
+Content-type: {{contentType}}
+
+### Frota Disp em Viagem
+GET {{host}}/torre/frotaDispEmViagem
+Content-type: {{contentType}}
+
+### Frota Disp Oficina Resumido
+GET {{host}}/torre/frotaDispOficinaResumido
+Content-type: {{contentType}}
+
+### Gerenciador de Alertas
+GET {{host}}/torre/gerenciadorAlertas
+Content-type: {{contentType}}
+
+###
+GET {{host}}/avisos/avisoManutencaoPreventiva
+Content-type: {{contentType}}
+
+###
+GET {{host}}/avisos/avisoMotoristaProprietario
+Content-type: {{contentType}}
+
+###
+GET {{host}}/avisos/avisoVeiculosFrota
+Content-type: {{contentType}}
+
+### Programacao do Dia
+POST {{host}}/torre/programacaoDoDia
+Content-type: {{contentType}}
+
+{
+  "dataOperacao": "2023-01-01"
+}
+
+### Veiculos Agendados
+GET {{host}}/torre/veiculosAgendados
+Content-type: {{contentType}}
+
+### Gerenciador de Movimentação Armazem
+POST {{host}}/torre/gerencMovArmazem
+Content-type: {{contentType}}
+
+{
+  "data_ini": "2023-09-01",
+  "data_fin": "2023-09-30"
+}
+
+### Gerenciador Averbação
+POST {{host}}/torre/gerencAverb
+Content-type: {{contentType}}
+
+{
+  "tipo_doc": "CTe",
+  "noemp": 1,
+  "data_ini": "2023-09-01",
+  "data_fin": "2023-09-30"
+}
+
+### Gerenciador Averbação Contador
+# POST {{host}}/torre/gerencAverbCount
+# Content-type: {{contentType}}
+
+# {
+#   "noemp": 1,
+#   "tipo_doc": "CTe",
+#   "data_ini": "2023-09-01",
+#   "data_fin": "2023-09-30"
+# }
+
+### Ultimas Ocorrencias
+POST {{host}}/torre/ultimasOcorrencias
+Content-type: {{contentType}}
+
+{
+  "data_ini": "2023-12-01",
+  "data_fin": "2023-12-10"
+}
+
+### Pedidos Nao Faturados
+GET {{host}}/torre/pedidosNaoFaturados
+Content-type: {{contentType}}
+
+###
+### -------------------- WMS --------------------
+###
+
+### Blocos Armazem
+GET {{host}}/wms/paramCliente?nocli=1003
+Content-type: {{contentType}}
+Authorization: Bearer {{authToken}}
+
+### Blocos Armazem
+GET {{host}}/wms/blocosArmazem
+Content-type: {{contentType}}
+
+### Enderecos Armazem
+GET {{host}}/wms/enderecosArmazem
+Content-type: {{contentType}}
+
+### Mapa do Armazem
+GET {{host}}/wms/mapaArmazem
+Content-type: {{contentType}}
+
+### Nivel Armazem
+GET {{host}}/wms/nivelArmazem
+Content-type: {{contentType}}
+
+### Validar Endereçamento
+POST {{host}}/wms/validarEndereco
+Content-type: {{contentType}}
+
+{
+  "noarm": 1,
+  "rua": 1,
+  "bloco": "A",
+  "nivel": "A",
+  "apto": "A"
+}
+
+###
+### -------------------- MONITOR --------------------
+###
+
+### Despesa
+GET {{host}}/monitor/despesa
+Content-type: {{contentType}}
+
+### Faturamento
+GET {{host}}/monitor/faturamento
+Content-type: {{contentType}}
+
+### Media
+GET {{host}}/monitor/media
+Content-type: {{contentType}}
+
+### Preventiva
+GET {{host}}/monitor/preventiva
+Content-type: {{contentType}}
+
+### Preventiva
+GET {{host}}/monitor/preventivasExecutadas
+Content-type: {{contentType}}
+
+### Veiculos
+GET {{host}}/monitor/veiculos
+Content-type: {{contentType}}
+
+
+###
+### -------------------- FLUXO --------------------
+###
+
+### Acompanhamento de Fluxo
+GET {{host}}/fluxo/acompanhamento
+Content-type: {{contentType}}
+
+### Fluxos
+GET {{host}}/fluxo/fluxos
+Content-type: {{contentType}}
+
+
+###
+### -------------------- ORDEM COMPRA --------------------
+###
+
+### Listar Ordem de Compra
+POST {{host}}/ordemCompra/listar
+Content-type: {{contentType}}
+
+{
+  "dataInicial": "2022-01-01",
+  "dataFinal": "2023-01-12"
+}
+
+### Listar Itens Ordem de Compra
+POST {{host}}/ordemCompra/listarItens
+Content-type: {{contentType}}
+
+{
+  "noOrdemCompra": 24
+}
+
+### Autorizar Ordem de Compra
+POST {{host}}/ordemCompra/autorizar
+Content-type: {{contentType}}
+
+{
+  "usuario_autorizou": "ADMIN",
+  "motivo": "",
+  "no_ordem_compra": 85
+}
+
+### Recusar Ordem de Compra
+POST {{host}}/ordemCompra/recusar
+Content-type: {{contentType}}
+
+{
+  "usuario_recusou": "ADMIN",
+  "motivo": "",
+  "no_ordem_compra": 10
+}
+
+###
+### -------------------- AUTORIZAR OUTROS PAGAMENTOS / COBRANÇAS --------------------
+###
+
+### Listar Outros Pagamentos
+POST {{host}}/gerenc/listarOutrosPags
+Content-type: {{contentType}}
+
+{
+  "datareg_ini": "2023-09-01",
+  "datareg_fin": "2023-09-30",
+  "autorizado": "F"
+}
+
+### Autorizar Outros Pagamentos
+POST {{host}}/gerenc/autorizarOutrosPags
+Content-type: {{contentType}}
+
+{
+  "nomovtra": 3198,
+  "item": 1,
+  "autorizado": "F",
+  "usuario": "ADMIN",
+  "motivo": ""
+}
+
+### Listar Outros Recebimentos
+POST {{host}}/gerenc/listarOutrosRec
+Content-type: {{contentType}}
+
+{
+  "datareg_ini": "2023-09-01",
+  "datareg_fin": "2023-09-30",
+  "autorizado": "F"
+}
+
+### Autorizar Outros Recebimentos
+POST {{host}}/gerenc/autorizarOutrosRecs
+Content-type: {{contentType}}
+
+{
+  "nomovtra": 3278,
+  "item": 1,
+  "autorizado": "F",
+  "usuario": "ADMIN",
+  "motivo": ""
+}
+
+###
+### -------------------- RECONHECER DOC --------------------
+###
+
+### Reconhecer Doc
+POST {{host}}/reconhecerDoc
+Content-type: {{contentType}}
+
+{
+  "imagem_base64": "base64String",
+  "tipo_doc": "CTE"
+}
+
+###
+### -------------------- COMPROVANTES --------------------
+###
+
+### Inserir Comprovante
+POST {{host}}/comprovantes/inserir
+Content-type: {{contentType}}
+
+{
+  "key": 10,
+  "documentType": "CTe",
+  "url": "https://s2-techtudo.glbimg.com/L9wb1xt7tjjL-Ocvos-Ju0tVmfc=/0x0:1200x800/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_08fbf48bc0524877943fe86e43087e7a/internal_photos/bs/2023/q/l/TIdfl2SA6J16XZAy56Mw/canvaai.png"
+}
+
+###
+### -------------------- SIWEB --------------------
+###
+
+### Fretes
+POST {{host}}/fretes/listar
+Content-type: {{contentType}}
+
+{
+  "cgccli": "05.386.949/0002-76",
+  "dataini": "2023-01-01",
+  "datafin": "2023-01-30"
+}
+
+### FretesXmes
+POST {{host}}/fretes/fretesPorMes
+Content-type: {{contentType}}
+
+{
+  "cgccli": "05.386.949/0002-76",
+  "dataini": "2022-11-01",
+  "datafin": "2023-09-30"
+}
+
+### Statuses
+GET {{host}}/statuses
+Content-type: {{contentType}}
